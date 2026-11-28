@@ -32,7 +32,7 @@ Runs the real HitPost on your account from inside your agent: live research, thr
 2. Open the account menu → **Use in AI agents** → **Create a key**.
 3. Install the skill (below) and paste the key when your agent asks.
 
-Each craft uses 1 credit; polishing and formatting are free within a daily allowance. New accounts get free credits once, then you top up on the site with Stripe. Credits are shared between the site and the skill, and a craft that fails is refunded. It needs an agent with network access; the claude.ai sandbox may block calls to outside servers.
+Each craft uses 1 credit, a polish (one-click optimize) 0.2 credit and a format 0.1 credit. New accounts get free credits once, then you top up on the site with Stripe. Credits are shared between the site and the skill, and a craft, polish or format that fails is refunded. It needs an agent with network access; the claude.ai sandbox may block calls to outside servers.
 
 ## Install
 

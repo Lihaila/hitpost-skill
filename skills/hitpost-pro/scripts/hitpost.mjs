@@ -2,7 +2,7 @@
 // HitPost API client for the HitPost Pro skill. No dependencies; Node 18+.
 //
 //   node hitpost.mjs login <key>          save the API key (from lihaila.si → account menu → Use in AI agents)
-//   node hitpost.mjs me                   account, credits and today's optimizations left
+//   node hitpost.mjs me                   account and credits
 //   node hitpost.mjs craft --idea "..." [--format single|thread|long|article] [--tone auto|insight|story|bold|funny|pro] [--lang auto|en|zh|ja|ko|es|fr|de|pt] [--handle you]
 //   node hitpost.mjs optimize --posts posts.json [--craft <craftId>]
 //   node hitpost.mjs format --posts posts.json --mode emojis|bullets
@@ -91,7 +91,7 @@ async function streamed(res) {
   return events;
 }
 
-const credits = (q) => (q ? { credits: q.credits, optimizesLeftToday: q.optimizes } : undefined);
+const credits = (q) => (q ? { credits: q.credits } : undefined);
 
 const [cmd, ...rest] = process.argv.slice(2);
 const a = args(rest);
@@ -150,7 +150,7 @@ switch (cmd) {
     const res = await call('/api/format', { method: 'POST', body: { posts: readPosts(a.posts), mode: a.mode } });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) refused(res.status, body);
-    out({ ok: true, posts: body.posts });
+    out({ ok: true, posts: body.posts, ...credits(body.quota) });
   }
   case 'post': {
     const res = await call('/api/post', { method: 'POST', body: { posts: readPosts(a.posts), craftId: a.craft, variantId: a.variant } });

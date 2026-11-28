@@ -13,8 +13,8 @@ Everything goes through one script, `scripts/hitpost.mjs` (Node 18+, no dependen
 
 - HitPost is for **blue-check X accounts**. The user signs in with X at lihaila.si, then creates a key under **account menu → Use in AI agents**.
 - New accounts get free credits once. After that, they **top up with Stripe on the website** (account menu → Top up). Credits are shared between the site and this skill.
-- **Costs:** a craft (live research plus three drafts, or one X Article) uses 1 credit. Optimize and format are free within a daily allowance. Posting is free, except that a post containing a link uses 1 credit.
-- A craft that fails on HitPost's side is refunded automatically.
+- **Costs:** a craft (live research plus three drafts, or one X Article) uses 1 credit. An optimize uses 0.2 credit and a format 0.1 credit. Posting is free, except that a post containing a link uses 1 credit.
+- A craft, optimize or format that fails on HitPost's side is refunded automatically.
 
 ## First use
 
@@ -42,7 +42,7 @@ node hitpost.mjs craft --idea "<the user's idea, in their words>" [--format sing
 - **Show the user** each variant's angle and full text, plus a short "What HitPost found" from `research` with the source links, and the remaining `credits`.
 - **Keep the draft text exactly as HitPost returned it**, unless the user asks you to change it.
 
-## Polishing: optimize (free, daily allowance)
+## Polishing: optimize (0.2 credit) and format (0.1 credit)
 
 Write the posts to a JSON file (an array of strings, one per post), then run:
 
